@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connect — Pure Communication</title>
+  <meta name="description" content="Connect is a modern real-time chat and calling app. Sign in with Google or your 8-digit ID." />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <style>
+    /* Page-level override: auth page scrolls */
+    body { overflow: auto; height: auto; min-height: 100vh; }
+  </style>
+</head>
+<body id="auth-page">
+
+<!-- ── Toast Container ── -->
+<div id="toast-container"></div>
+
+<!-- ══════════════════════════════════
+     AUTH CARD
+     ══════════════════════════════════ -->
+<div class="auth-page">
+  <div class="auth-card">
+
+    <!-- Logo -->
+    <div class="auth-logo">
+      <div class="logo-icon">💬</div>
+      <h1 class="auth-app-name">Connect</h1>
+      <p class="auth-tagline">Pure communication, elegantly distilled.</p>
+    </div>
+
+    <!-- Demo Banner -->
+    <div class="demo-banner">
+      🎮 <strong>Demo accounts:</strong> ID <strong>12345678</strong> or <strong>87654321</strong> — Password: <strong>demo1234</strong>
+    </div>
+
+    <!-- ── LOGIN PANEL ── -->
+    <div class="auth-panel active" id="panel-login">
+
+      <!-- Google Sign In -->
+      <button class="btn-google" id="btn-google" type="button">
+        <span class="google-logo"></span>
+        Sign in with Google
+      </button>
+
+      <div class="auth-divider">or</div>
+
+      <!-- ID + Password Form -->
+      <form class="auth-form" onsubmit="return false">
+        <div class="form-group">
+          <label class="form-label" for="login-id">8-Digit ID</label>
+          <div class="id-input-wrapper">
+            <input class="input id-input" id="login-id" type="text" placeholder="0000 0000" maxlength="9" autocomplete="username" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="login-pwd">Password</label>
+          <div class="pass-wrapper">
+            <input class="input" id="login-pwd" type="password" placeholder="••••••••" autocomplete="current-password" />
+            <button class="pass-toggle" type="button" tabindex="-1" aria-label="Show password">👁</button>
+          </div>
+        </div>
+
+        <div id="login-error" class="form-error hidden"></div>
+
+        <button class="btn btn-primary w-full" id="btn-login" type="button">
+          Sign in with ID &amp; Password
+        </button>
+      </form>
+
+      <button class="forgot-link" id="link-forgot" type="button">Forgot your credentials?</button>
+
+      <div class="auth-footer">
+        New to Connect?&nbsp;
+        <button class="auth-link" id="link-register" type="button">Create Account</button>
+      </div>
+    </div>
+
+    <!-- ── REGISTER PANEL ── -->
+    <div class="auth-panel" id="panel-register">
+      <h2 style="font-size:20px;font-weight:700;margin-bottom:20px;text-align:center">Create Account</h2>
+      <form class="auth-form" onsubmit="return false">
+        <div class="form-group">
+          <label class="form-label" for="reg-name">Display Name</label>
+          <input class="input" id="reg-name" type="text" placeholder="Your full name" autocomplete="name" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-id">Choose 8-Digit ID</label>
+          <div class="id-input-wrapper">
+            <input class="input id-input" id="reg-id" type="text" placeholder="e.g. 1234 5678" maxlength="9" autocomplete="username" />
+          </div>
+          <span style="font-size:11px;color:var(--text-3)">This is how friends find you. Must be unique.</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-pwd">Password</label>
+          <div class="pass-wrapper">
+            <input class="input" id="reg-pwd" type="password" placeholder="Min. 6 characters" autocomplete="new-password" />
+            <button class="pass-toggle" type="button" tabindex="-1" aria-label="Show password">👁</button>
+          </div>
+          <div class="strength-bar"><div class="strength-fill" id="strength-fill" style="width:0"></div></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-cpwd">Confirm Password</label>
+          <div class="pass-wrapper">
+            <input class="input" id="reg-cpwd" type="password" placeholder="••••••••" autocomplete="new-password" />
+            <button class="pass-toggle" type="button" tabindex="-1" aria-label="Show password">👁</button>
+          </div>
+        </div>
+
+        <div id="reg-error" class="form-error hidden"></div>
+
+        <button class="btn btn-primary w-full" id="btn-register" type="button">Create Account</button>
+      </form>
+      <div class="auth-footer">
+        Already have an account?&nbsp;
+        <button class="auth-link" id="link-login" type="button">Sign In</button>
+      </div>
+    </div>
+
+    <!-- ── FORGOT PANEL ── -->
+    <div class="auth-panel" id="panel-forgot">
+      <button class="auth-back-btn" id="forgot-back" type="button">← Back to Sign In</button>
+      <h2 style="font-size:20px;font-weight:700;margin-bottom:6px">Forgot credentials?</h2>
+      <p style="font-size:14px;color:var(--text-2);margin-bottom:20px">Enter your 8-digit ID to look up your account.</p>
+      <form class="auth-form" onsubmit="return false">
+        <div class="form-group">
+          <label class="form-label" for="forgot-id">Your 8-Digit ID</label>
+          <input class="input id-input" id="forgot-id" type="text" placeholder="0000 0000" maxlength="9" />
+        </div>
+        <div id="forgot-error" class="form-error hidden"></div>
+        <button class="btn btn-primary w-full" id="btn-forgot" type="button">Look Up Account</button>
+      </form>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── Scripts ── -->
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connect — Chats</title>
+  <meta name="description" content="Connect messaging — real-time chat, voice messages, video calls and more." />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/chat.css" />
+  <link rel="stylesheet" href="css/call.css" />
+  <link rel="stylesheet" href="css/settings.css" />
+</head>
+<body>
+
+<!-- ── Toast Container ── -->
+<div id="toast-container"></div>
+
+<!-- ══════════════════════════════════════════════════════════
+     APP SHELL
+     ══════════════════════════════════════════════════════════ -->
+<div class="app-shell">
+
+  <!-- ══════════════════════════════
+       SIDEBAR (Left Panel)
+       ══════════════════════════════ -->
+  <aside class="sidebar" id="sidebar">
+
+    <!-- ── CHATS TAB ── -->
+    <div id="chats-view">
+      <div class="sidebar-header">
+        <h1 class="sidebar-title">Chats</h1>
+        <div class="sidebar-actions">
+          <button class="btn-icon" id="btn-search-users" title="Find user by ID" aria-label="Find user">🔍</button>
+          <button class="btn-icon" title="New group (coming soon)" aria-label="New group">✏️</button>
+        </div>
+      </div>
+
+      <div class="search-bar">
+        <div class="search-wrapper">
+          <span class="search-icon">🔍</span>
+          <input class="input search-input" id="search-input" type="search" placeholder="Search chats…" aria-label="Search chats" />
+        </div>
+      </div>
+
+      <!-- Chat list -->
+      <div class="chat-list" id="chat-list" role="list" aria-label="Conversations"></div>
+    </div>
+
+    <!-- ── STATUS TAB ── -->
+    <div id="status-view" class="status-view hidden" role="region" aria-label="Status"></div>
+
+    <!-- ── CALLS TAB ── -->
+    <div id="calls-view" class="calls-view hidden" role="region" aria-label="Calls"></div>
+
+    <!-- ── SETTINGS TAB ── -->
+    <div id="settings-view-wrap" class="hidden" role="region" aria-label="Settings"></div>
+
+    <!-- ── Bottom Navigation ── -->
+    <nav class="bottom-nav" role="navigation" aria-label="Main navigation">
+      <button class="nav-item active" data-tab="chats" aria-label="Chats" aria-current="page">
+        <span class="nav-icon">💬</span>
+        <span>Chats</span>
+        <span class="nav-badge hidden" id="chats-badge"></span>
+      </button>
+      <button class="nav-item" data-tab="status" aria-label="Status">
+        <span class="nav-icon">⭕</span>
+        <span>Status</span>
+      </button>
+      <button class="nav-item" data-tab="calls" aria-label="Calls">
+        <span class="nav-icon">📞</span>
+        <span>Calls</span>
+      </button>
+      <button class="nav-item" data-tab="settings" aria-label="Settings">
+        <span class="nav-icon">⚙️</span>
+        <span>Settings</span>
+      </button>
+    </nav>
+
+  </aside>
+
+  <!-- ══════════════════════════════
+       CONVERSATION PANEL (Right)
+       ══════════════════════════════ -->
+  <main class="conversation-panel hidden-mobile" id="conv-panel-wrap" aria-label="Conversation">
+
+    <!-- ── Empty State (no conv selected) ── -->
+    <div class="empty-state" id="empty-state">
+      <div class="empty-icon">💬</div>
+      <div class="empty-title">Start a conversation</div>
+      <div class="empty-sub">Select a chat from the list or search for a user by their 8-digit ID to begin messaging</div>
+      <button class="btn btn-primary" style="margin-top:16px" id="empty-find-btn">🔍 Find a User</button>
+    </div>
+
+    <!-- ── Conversation Header ── -->
+    <header class="conv-header hidden" id="conv-header" aria-label="Conversation header">
+      <!-- Back (mobile) -->
+      <button class="btn-icon back-btn" id="back-btn" aria-label="Back to chats">←</button>
+
+      <!-- Avatar + name -->
+      <div id="conv-av-wrap"></div>
+      <div class="conv-info">
+        <div class="conv-name" id="conv-name">Select a conversation</div>
+        <div class="conv-status" id="conv-status"></div>
+      </div>
+
+      <!-- Header actions -->
+      <div class="conv-header-actions">
+        <button class="btn-icon" id="conv-call-btn" title="Voice call" aria-label="Voice call">📞</button>
+        <button class="btn-icon" id="conv-video-btn" title="Video call" aria-label="Video call">📹</button>
+        <button class="btn-icon" title="Search in conversation" aria-label="Search">🔍</button>
+      </div>
+    </header>
+
+    <!-- ── Messages Container ── -->
+    <section class="messages-container" id="messages-container" aria-label="Messages" aria-live="polite"></section>
+
+    <!-- ── Message Input Area ── -->
+    <div id="msg-input-area" class="hidden">
+      <!-- Reply bar (shown when replying) -->
+      <div class="reply-bar hidden" id="reply-bar" aria-live="polite">
+        <div style="width:3px;height:36px;background:var(--primary);border-radius:2px;flex-shrink:0"></div>
+        <div class="reply-bar-content">
+          <div class="reply-bar-name" id="reply-bar-name"></div>
+          <div class="reply-bar-text truncate" id="reply-bar-text"></div>
+        </div>
+        <button class="reply-bar-close" id="reply-bar-close" aria-label="Cancel reply">✕</button>
+      </div>
+
+      <!-- Input bar -->
+      <div class="msg-input-bar">
+        <!-- Emoji -->
+        <button class="btn-icon" id="emoji-btn" title="Emoji" aria-label="Emoji picker">😊</button>
+
+        <!-- Textarea wrapper -->
+        <div class="msg-input-wrapper">
+          <textarea
+            class="msg-textarea"
+            id="msg-textarea"
+            placeholder="Message…"
+            rows="1"
+            aria-label="Type a message"
+          ></textarea>
+          <div class="msg-input-actions">
+            <!-- Stickers -->
+            <button class="btn-icon" id="sticker-btn" title="Stickers" aria-label="Stickers" style="font-size:16px">🎭</button>
+            <!-- Attach image -->
+            <button class="btn-icon" id="attach-btn" title="Attach image" aria-label="Attach image">🖼️</button>
+            <!-- Attach video -->
+            <button class="btn-icon" id="video-attach-btn" title="Attach video" aria-label="Attach video">🎥</button>
+          </div>
+        </div>
+
+        <!-- Voice / Send -->
+        <button class="voice-btn" id="voice-btn" title="Voice message" aria-label="Record voice message">🎤</button>
+        <button class="send-btn" id="send-btn" title="Send" aria-label="Send message">
+          ➤
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SCRIPTS — Load order matters!
+     ══════════════════════════════════════════════════════════ -->
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/media.js"></script>
+<script src="js/call.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/app.js"></script>
+
+<script>
+  // Wire up empty state find button
+  document.getElementById('empty-find-btn')?.addEventListener('click', () => {
+    document.getElementById('btn-search-users')?.click();
+  });
+</script>
+
+</body>
+</html>
